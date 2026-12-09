@@ -40,6 +40,11 @@ def main():
             run(["npm", "init", "-y"], tts)
         run(["npm", "i", "kokoro-q8-shards", "kokoro-local-runtime", "--no-audit", "--no-fund"], tts)
     shutil.copy(os.path.join(HERE, "say.mjs"), os.path.join(tts, "say.mjs"))
+    keep = {"af_heart", "af_bella", "af_sarah", "af_sky", "af_jessica", "am_fenrir", "am_puck", "bm_fable"}
+    vdir = os.path.join(tts, "node_modules/kokoro-local-runtime/voices")
+    for f in os.listdir(vdir):  # only the voices this skill offers are kept
+        if f.endswith(".bin") and f[:-4] not in keep:
+            os.remove(os.path.join(vdir, f))
     q8 = os.path.join(kok, "model_q8.onnx")
     if not os.path.exists(q8):
         sd = os.path.join(tts, "node_modules/kokoro-q8-shards")
