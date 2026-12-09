@@ -1,0 +1,20 @@
+__pycache__/
+*.pyc
+.DS_Store
+
+# work folders and outputs created when building a video
+audio/
+scenes/
+check/
+pages/
+*.mp4
+*.wav
+*.srt
+tts_*.json
+tts_*.log
+concat.txt
+
+# never commit API keys
+.elevenlabs_api_key
+elevenlabs_api_key.txt
+.env
