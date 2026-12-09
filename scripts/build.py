@@ -10,7 +10,7 @@ Run from the WORK directory that contains lesson.py (or set LV_WORK):
   python3 build.py final out.mp4    # join scenes + mix + subtitles (soft track + out.srt), -16 LUFS. LV_BURN=1 burns them in
   python3 build.py all out.mp4      # tts -> render -> audio -> final
   python3 build.py preview 0 1      # quick preview of chosen scenes -> preview.mp4
-Env: LV_TTS=elevenlabs (+ ELEVENLABS_API_KEY, LV_EL_VOICE, LV_EL_MODEL, LV_EL_OK=1), LV_BURN=1 (burn subtitles into the picture), LV_VOICE (default af_bella), LV_SPEED (1.0), LV_MUSIC=/path/loop.wav (optional bed, ducked), LV_HEADER (corner tag text),
+Env: LV_VOICE also takes blends, e.g. "af_bella*0.6+bf_emma*0.4" (see references/voices.md); LV_TTS=elevenlabs (+ ELEVENLABS_API_KEY, LV_EL_VOICE, LV_EL_MODEL, LV_EL_OK=1), LV_BURN=1 (burn subtitles into the picture), LV_VOICE (default af_bella), LV_SPEED (1.0), LV_MUSIC=/path/loop.wav (optional bed, ducked), LV_HEADER (corner tag text),
      LV_ASSETS (default ~/lecture-video-assets).
 """
 import os, sys, wave, json, subprocess, glob
