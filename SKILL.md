@@ -4,7 +4,7 @@ description: Turns lecture slides, a PDF chapter or notes into a narrated whiteb
 license: MIT (skill code). Kokoro voice model Apache-2.0; Patrick Hand and Kalam fonts SIL OFL 1.1. See LICENSE.
 compatibility: Needs a shell, python3 (numpy, pillow, scipy), node >= 22 with npm, and ffmpeg; about 1.5 GB disk and 4+ GB RAM. Network only for the one-time npm/pip install and for the optional ElevenLabs voice.
 metadata:
-  version: "1.2"
+  version: "1.3"
   standard: "agentskills.io"
 ---
 
@@ -29,8 +29,10 @@ clips and scenes are kept.
 
 ### 0. Ask only what changes the build
 If not stated: voice and whether they want background music (default **none**). Don't ask anything else; start.
-- **Free voice (default, offline, unlimited, always available):** `af_bella` (female US, default), `am_michael`
-  (male US), `am_eric` (male US), `bm_daniel` (male British).
+- **Free voice (default, offline, unlimited, always available):** 28 voices plus blends; full list with quality
+  grades in `references/voices.md`. Best: `af_heart` (A), `af_bella` (A-, default), `bf_emma` (B-, British),
+  `am_fenrir` / `am_michael` / `am_puck` (C+, male), `bm_george` (C, British male). Blend with
+  `LV_VOICE="af_bella*0.6+bf_emma*0.4"`; slow down with `LV_SPEED=0.9`.
 - **ElevenLabs (optional, more human):** only when the user asks for it; see "ElevenLabs voice". Whenever
   ElevenLabs comes up, also mention that the free voice is available.
 
@@ -127,7 +129,8 @@ examples were added.
 
 ## Gotchas learned the hard way
 - Int8 Kokoro gives NaN/garbage on many inputs; the float32 dequantized model fixes it (and is faster).
-- `af_heart` gave near-silence with the int8 model and is untested since the fix; prefer the voices listed above.
+- `af_heart` gave near-silence with the int8 model; with the float32 model it works and is the top-graded voice.
+- British voices need British phonemes (`say.mjs` picks them from the `bf_`/`bm_` prefix); with American phonemes their accent comes out mixed.
 - Sandboxed agents often block arbitrary hosts (hosted music files, api.elevenlabs.io); the procedural music bed and
   the free voice are the fallbacks.
 - 30 min of 48 kHz float64 audio plus rendering ran out of memory at 8 GB; `build.py` uses float32 mono.
