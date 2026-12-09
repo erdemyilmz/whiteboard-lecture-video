@@ -55,9 +55,29 @@ function wav(samples, sr = 24000) {
 
 const jobs = JSON.parse(fs.readFileSync(process.argv[2], "utf8"));
 const voiceCache = {};
+// Voice spec: a single id ("af_bella") or a blend ("af_bella*0.6+bf_emma*0.4"; weights default to equal).
+function parseVoice(spec) {
+  return spec.split("+").map(p => { const [id, w] = p.trim().split("*"); return { id: id.trim(), w: w === undefined ? 1 : Number(w) }; });
+}
+function loadVoice(spec) {
+  const parts = parseVoice(spec);
+  let out = null, tot = 0;
+  for (const { id, w } of parts) {
+    if (!fs.existsSync(VOICES + id + ".bin")) throw new Error(`Unknown voice "${id}". See references/voices.md for the list.`);
+    const buf = fs.readFileSync(VOICES + id + ".bin");
+    const v = new Float32Array(buf.buffer.slice(buf.byteOffset, buf.byteOffset + buf.byteLength));
+    if (!out) out = new Float32Array(v.length);
+    for (let i = 0; i < v.length; i++) out[i] += w * v[i];
+    tot += w;
+  }
+  for (let i = 0; i < out.length; i++) out[i] /= tot;
+  return out;
+}
+// British voices (bf_/bm_) need British-English phonemes; everything else uses American English.
+function voiceLang(spec) { return parseVoice(spec)[0].id.startsWith("b") ? "b" : "a"; }
 for (const j of jobs) {
   const voice = j.voice || "am_michael";
-  if (!voiceCache[voice]) { const buf = fs.readFileSync(VOICES + voice + ".bin"); voiceCache[voice] = new Float32Array(buf.buffer.slice(buf.byteOffset, buf.byteOffset + buf.byteLength)); }
+  if (!voiceCache[voice]) voiceCache[voice] = loadVoice(voice);
   // split long text into sentences to stay under 510 tokens
   const sentences = j.text.match(/[^.!?]+[.!?]+["”]?\s*|[^.!?]+$/g).map(s => s.trim()).filter(Boolean);
   const chunks = []; let cur = "";
@@ -65,7 +85,7 @@ for (const j of jobs) {
   if (cur) chunks.push(cur);
   const parts = []; const segs = []; let pos = 0;
   for (const c of chunks) {
-    const ph = await phonemize(c, "a");
+    const ph = await phonemize(c, voiceLang(voice));
     const ids = [0]; for (const ch of ph) if (VOCAB[ch] !== undefined) ids.push(VOCAB[ch]); ids.push(0);
     const r = await synth(ids, voiceCache[voice], c.length, j.speed || 1.0);
     if (!r.w) { console.log("FAIL", j.out, JSON.stringify(c), r.why); continue; }
