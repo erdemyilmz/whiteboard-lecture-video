@@ -83,7 +83,7 @@ every slide covered with added examples.
 Use the whiteboard-lecture-video skill to make a video from the attached <slides / chapter / notes>.
 - Audience: <e.g. 2nd-year economics students / high school / beginners>
 - Length: <full coverage / about 10 minutes / only slides 12-25>
-- Voice: <free voice: Heart, Bella, Emma (British), Nicole, Fenrir, Michael, Puck, George (British)... or a blend
+- Voice: <free voice: Heart, Bella, Sarah, Sky, Jessica, Fenrir, Puck, Fable (British), or a blend
           OR ElevenLabs: Brian / George / Liam / Bill / Matilda / Lily / Sarah / Alice>
 - Speed: <normal / a bit slower / a bit faster>
 - Examples: <e.g. use examples from Turkey / from sports / from tech companies>
@@ -97,15 +97,15 @@ Use the whiteboard-lecture-video skill to make a video from the attached <slides
 | You want | Say |
 |---|---|
 | The default | "Use the whiteboard-lecture-video skill on the attached PDF." |
-| A different free voice | "Make the video with the Heart voice." or "...with the British Emma voice." |
-| Your own voice mix | "Use a 50/50 blend of Michael and George, a little slower." |
+| A different free voice | "Make the video with the Heart voice." or "...with the British Fable voice." |
+| Your own voice mix | "Use a 50/50 blend of Fenrir and Puck, a little slower." |
 | A short version | "Only cover slides 13 to 35 (the game theory part), about 10 minutes." |
 | Local examples | "Add examples from Turkey and from student life wherever it helps." |
 | Burned-in subtitles | "Burn the subtitles into the video (for Instagram/TikTok)." |
 | ElevenLabs | "Use ElevenLabs with the George voice. My key is already set up." |
 | Cheapest ElevenLabs | "Use ElevenLabs Flash with Brian, and tell me the credit cost before you start." |
 | Fix one part afterwards | "In the HHI scene, slow down and add another numeric example." (only that scene is rebuilt) |
-| Change the voice afterwards | "Redo the narration with the Emma voice." (narration and video are rebuilt; the script stays) |
+| Change the voice afterwards | "Redo the narration with the Fenrir voice." (narration and video are rebuilt; the script stays) |
 
 **Tips for better videos**
 - Attach the **original file**, not screenshots; scanned or picture-only pages are fine too (the agent looks at them as images).
@@ -121,23 +121,24 @@ Use the whiteboard-lecture-video skill to make a video from the attached <slides
 Kokoro-82M runs offline on the machine your agent uses: no account, no key, no limits, no usage restrictions.
 The first time, the agent asks your OK to install it (two npm packages, about 90 MB).
 
-**28 voices**, American and British, female and male. The best ones, by the model authors' own quality grades:
+**8 voices**, with the model authors' own quality grades:
 
 | Voice | Who | Grade |
 |---|---|---|
 | **Heart** (`af_heart`) | American female, warm | A |
 | **Bella** (`af_bella`) | American female, energetic (default) | A- |
-| **Emma** (`bf_emma`) | British female | B- |
-| **Nicole** (`af_nicole`) | American female, soft and whispery | B- |
-| **Fenrir**, **Michael**, **Puck** | American male | C+ |
-| **Aoede**, **Kore**, **Sarah** | American female | C+ |
-| **George**, **Fable** (`bm_`) | British male | C |
+| **Sarah** (`af_sarah`) | American female | C+ |
+| **Sky** (`af_sky`) | American female | C- |
+| **Jessica** (`af_jessica`) | American female | D |
+| **Fenrir** (`am_fenrir`) | American male | C+ |
+| **Puck** (`am_puck`) | American male, upbeat | C+ |
+| **Fable** (`bm_fable`) | British male | C |
 
-Full list, blends and speed: [`references/voices.md`](references/voices.md).
+Blends and speed: [`references/voices.md`](references/voices.md).
 
-- **Blend two voices** into a new one: *"use a 60/40 blend of Bella and Emma"* (`af_bella*0.6+bf_emma*0.4`).
+- **Blend two voices** into a new one: *"use a 60/40 blend of Bella and Heart"* (`af_bella*0.6+af_heart*0.4`).
 - **Change the speed**: *"make the narration a bit slower"* (speed 0.9) for dense, formula-heavy chapters.
-- **Try before you commit**: *"send me a preview of the first two scenes with the Emma voice"*.
+- **Try before you commit**: *"send me a preview of the first two scenes with the Fable voice"*.
 
 ### ElevenLabs (optional, more human-sounding)
 Use it only if you want to. You need your own ElevenLabs account and API key. Before spending anything, the agent shows
