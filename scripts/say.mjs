@@ -59,11 +59,14 @@ const voiceCache = {};
 function parseVoice(spec) {
   return spec.split("+").map(p => { const [id, w] = p.trim().split("*"); return { id: id.trim(), w: w === undefined ? 1 : Number(w) }; });
 }
+// The voices this skill offers (the rest of the bundled Kokoro voices are not used).
+const ALLOWED = ["af_heart", "af_bella", "af_sarah", "af_sky", "af_jessica", "am_fenrir", "am_puck", "bm_fable"];
 function loadVoice(spec) {
   const parts = parseVoice(spec);
   let out = null, tot = 0;
   for (const { id, w } of parts) {
-    if (!fs.existsSync(VOICES + id + ".bin")) throw new Error(`Unknown voice "${id}". See references/voices.md for the list.`);
+    if (!ALLOWED.includes(id) || !fs.existsSync(VOICES + id + ".bin"))
+      throw new Error(`Voice "${id}" is not offered. Use one of: ${ALLOWED.join(", ")} (see references/voices.md).`);
     const buf = fs.readFileSync(VOICES + id + ".bin");
     const v = new Float32Array(buf.buffer.slice(buf.byteOffset, buf.byteOffset + buf.byteLength));
     if (!out) out = new Float32Array(v.length);
@@ -75,8 +78,11 @@ function loadVoice(spec) {
 }
 // British voices (bf_/bm_) need British-English phonemes; everything else uses American English.
 function voiceLang(spec) { return parseVoice(spec)[0].id.startsWith("b") ? "b" : "a"; }
+for (const j of jobs) {  // check every voice up front, with a clear message
+  try { loadVoice(j.voice || "af_bella"); } catch (e) { console.error("ERROR: " + e.message); process.exit(2); }
+}
 for (const j of jobs) {
-  const voice = j.voice || "am_michael";
+  const voice = j.voice || "af_bella";
   if (!voiceCache[voice]) voiceCache[voice] = loadVoice(voice);
   // split long text into sentences to stay under 510 tokens
   const sentences = j.text.match(/[^.!?]+[.!?]+["”]?\s*|[^.!?]+$/g).map(s => s.trim()).filter(Boolean);
